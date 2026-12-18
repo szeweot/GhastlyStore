@@ -2,13 +2,13 @@ name: Build Debug APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, fix/telegram-profile-transition ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -41,20 +41,3 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-
-      # Прямая ссылка на APK без распаковки zip:
-      # releases/latest/download/GhastlyStore-debug.apk
-      - name: Publish APK to Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          VERSION="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -n1)"
-          TAG="v${VERSION}"
-          cp app/build/outputs/apk/debug/app-debug.apk GhastlyStore-debug.apk
-          echo "Публикуем $TAG"
-          gh release create "$TAG" \
-            --title "GhastlyStore $VERSION" \
-            --notes "Лента сообщества, посты, репосты с подписями, 5 фигур аватарки." \
-            "GhastlyStore-debug.apk" \
-          || gh release upload "$TAG" "GhastlyStore-debug.apk" --clobber
