@@ -1504,7 +1504,7 @@ fun ProfileDropletOverlay(
             val rTop = params.rTop
             val rBottom = params.rBottom
             val dropAlpha = params.dropAlpha
-            val dropColor = Color(0xFF0B0B0E)
+            val dropColor = MaterialTheme.colorScheme.background
 
             // Две реальные чёрные окружности: верхняя полусфера и купол аватарки.
             if (rTop > 0.5f) {
