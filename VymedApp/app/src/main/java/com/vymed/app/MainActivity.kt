@@ -65,9 +65,15 @@ class MainActivity : ComponentActivity() {
           listOf("dark" to w[5],"light" to w[6],"personal" to w[7]).forEach { (v,l) -> Choice(l,theme==v) { scope.launch { store.edit { it[themeKey]=v } } } }
           if(theme=="personal") listOf("purple","blue","green","pink","orange").forEach { c -> Choice(c,accentName==c) { scope.launch { store.edit { it[accentKey]=c } } } }
          }
-         Group(w[9],panel,fg) { listOf("Material 3","Liquid Glass","Standard").forEach { Choice(it,prefs[styleKey]==it) { scope.launch { store.edit { this[styleKey]=it } } } } }
-         Group(w[10],panel,fg) { listOf("Стандартный","Курсивный","Minecraft-подобный").forEach { Choice(it,prefs[fontKey]==it) { scope.launch { store.edit { this[fontKey]=it } } } } }
-         Group(w[11],panel,fg) { listOf("Violet V","Blue V","Mono V","🍪").forEach { Choice(it,prefs[iconKey]==it) { scope.launch { store.edit { this[iconKey]=it } } } } }
+         Group(w[9],panel,fg) { listOf("Material 3","Liquid Glass","Standard").forEach { option ->
+           Choice(option,prefs[styleKey]==option) { scope.launch { store.edit { p -> p[styleKey]=option } } }
+          } }
+         Group(w[10],panel,fg) { listOf("Стандартный","Курсивный","Minecraft-подобный").forEach { option ->
+           Choice(option,prefs[fontKey]==option) { scope.launch { store.edit { p -> p[fontKey]=option } } }
+          } }
+         Group(w[11],panel,fg) { listOf("Violet V","Blue V","Mono V","🍪").forEach { option ->
+           Choice(option,prefs[iconKey]==option) { scope.launch { store.edit { p -> p[iconKey]=option } } }
+          } }
         }
         1 -> {
          Text("VYMED APP",color=accent,fontSize=14.sp)
