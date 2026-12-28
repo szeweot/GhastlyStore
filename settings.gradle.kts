@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "GhastlyStore"
 include(":app")
+include(":gsmcontrol")
